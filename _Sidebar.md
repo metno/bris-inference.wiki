@@ -1,5 +1,5 @@
-* Basic usage
-* Installation
+* [[Quick start]]
 * [[Configuration file]]
-* Stretched-grid
-* Interpolation
+* Modes
+  * [[Stretched-grid]]
+  * [[Interpolation]]
