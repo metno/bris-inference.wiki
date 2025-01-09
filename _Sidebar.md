@@ -3,3 +3,4 @@
 * Modes
   * [[Stretched-grid]]
   * [[Interpolation]]
+  * [[Ensemble]]
