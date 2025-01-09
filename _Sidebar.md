@@ -1,5 +1,5 @@
 * Basic usage
 * Installation
-* Configuration_file
+* [[Configuration file]]
 * Stretched-grid
 * Interpolation
