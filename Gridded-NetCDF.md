@@ -12,4 +12,4 @@ A filename will be constructed by expanding time tokens in `filename_pattern`, a
 
 If `variables` are provided, a subset of the full variable list will be produced. If this is not provided, all variables will be produced.
 
-`extra_variables` is a list of variables to derive. Currently 10si is the only variable supported, which computed wind speed from 10u and 10v.
+`extra_variables` is a list of variables to derive. Currently 10si is the only variable supported, which computed wind speed from 10u and 10v. If this is not provided, no variables are derived.
