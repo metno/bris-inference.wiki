@@ -12,10 +12,15 @@ outputs:
             filename: observation_file.nc
 ```
 
-obs_sources is a list of observation sources, described next.
+A Verif file can be produced for a single variable, which is defined by `variable`. This must be the name of a variable that the model produces.
+
+`filename` is the name of the output file.
+`obs_sources` is a list of observation sources, described next.
 
 ## Observations
-At the moment, observations can be provided  by a NetCDF file with the following format:
+Verif NetCDF files typically contain forecasts and observations. In many cases, the user has available a Verif file containing observations. These files can be used to provide observations for this output.
+
+However, Bris inference can also parse NetCDF files with a simpler format, containing only the observations. So if you  do not already have Verif files we recommend that you dump observations and station metadata onto a NetCDF file with this structure:
 
 ```bash
    netcdf format {
@@ -31,5 +36,3 @@ At the moment, observations can be provided  by a NetCDF file with the following
       float obs(time, location);    // Observations
       }
 ```
-
-This inspired by the Verif format for storing observations (https://github.com/WFRT/verif/wiki/Arranging-my-own-data). In fact, Bris inference will also parse Verify files in it's full format (not just the simplified format described above).
