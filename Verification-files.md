@@ -12,6 +12,8 @@ outputs:
             filename: observation_file.nc
 ```
 
+obs_sources is a list of observation sources, described next.
+
 ## Observations
 At the moment, observations can be provided  by a NetCDF file with the following format:
 
@@ -30,9 +32,4 @@ At the moment, observations can be provided  by a NetCDF file with the following
       }
 ```
 
-### From existing Verif files
-Observations can be read from existing Verif NetCDF file. This file contains observations for a set of locations for a range of times. You can generate these files on your own, the standard is described here:
-
-https://github.com/WFRT/verif/wiki/Arranging-my-own-data
-
-It also reads a simplified version of these files that do not contain the leadtime dimension. Here is a minimum required file structure:
+This inspired by the Verif format for storing observations (https://github.com/WFRT/verif/wiki/Arranging-my-own-data). In fact, Bris inference will also parse Verify files in it's full format (not just the simplified format described above).
