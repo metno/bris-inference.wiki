@@ -1,4 +1,4 @@
-Bris-inference can generate files suitable for verification. In particular, this output generates files with forecasts and observations in _Verif_ format (https://github.com/WFRT/verif).
+Bris-inference can generate verification files compatible with the Verif program (https://github.com/WFRT/verif). These files contain both forecasts and observations for point locations and together with the Veeif tools let's you do extensive analysis of the performance of the model.
 
 This can be configured by adding a Verif output in the config file:
 
@@ -18,6 +18,7 @@ A Verif file can be produced for a single variable, which is defined by `variabl
 `obs_sources` is a list of observation sources, described next.
 
 ## Observations
+
 Verif NetCDF files typically contain forecasts and observations. In many cases, the user has available a Verif file containing observations. These files can be used to provide observations for this output.
 
 However, Bris inference can also parse NetCDF files with a simpler format, containing only the observations. So if you  do not already have Verif files we recommend that you dump observations and station metadata onto a NetCDF file with this structure:
