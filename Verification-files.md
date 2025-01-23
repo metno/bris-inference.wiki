@@ -4,10 +4,10 @@ This can be configured by adding a Verif output in the config file:
 
 ```yaml
 outputs:
-   - verif:
-       filename: output_filename.nc
-       variable: 2t
-       obs_sources:
-         - verif:
-             filename: observation_file.nc
+  - verif:
+      filename: output_filename.nc
+      variable: 2t
+      obs_sources:
+        - verif:
+            filename: observation_file.nc
 ```
