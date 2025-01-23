@@ -13,7 +13,7 @@ outputs:
 ```
 
 ## Observations
-Observations can be provided in a number of ways. The easiest is to put them in a NetCDF file with the following format:
+At the moment, observations can be provided  by a NetCDF file with the following format:
 
 ```bash
    netcdf format {
