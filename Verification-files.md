@@ -11,3 +11,6 @@ outputs:
         - verif:
             filename: observation_file.nc
 ```
+
+## Observations
+Observation
