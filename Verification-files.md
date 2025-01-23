@@ -28,12 +28,12 @@ It also reads a simplified version of these files that do not contain the leadti
       time = UNLIMITED;
       location = 10;
    variables:
-      int time(time);                                   // Valid time of forecast initialization in
-                                                        // number of seconds since 1970-01-01 00:00:00 +00:00
-      int location(location);                           // Id for each station location
-      float lat(location);                              // Decimal degrees latitude
-      float lon(location);                              // Decimal degrees longitude
-      float altitude(location);                         // Altitude in meters
-      float obs(time, leadtime, location);              // Observations
+      int time(time);                         // Valid time of forecast initialization in
+                                              // number of seconds since 1970-01-01 00:00:00 +00:00
+      int location(location);                 // Id for each station location
+      float lat(location);                    // Decimal degrees latitude
+      float lon(location);                    // Decimal degrees longitude
+      float altitude(location);               // Altitude in meters
+      float obs(time, leadtime, location);    // Observations
       }
 ```
