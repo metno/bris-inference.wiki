@@ -5,5 +5,5 @@
   * [[Interpolation]]
   * [[Ensemble]]
 * [[Outputs]]
-  * [[Gridded NetCDF]]
+  * [[NetCDF]]
   * [[Verification files]]
