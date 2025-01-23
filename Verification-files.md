@@ -2,7 +2,7 @@ Bris-inference can generate files suitable for verification. In particular, this
 
 This can be configured by adding a Verif output in the config file:
 
-``ỳaml
+```ỳaml
 outputs:
    - verif:
        filename: output_filename.nc
