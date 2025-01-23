@@ -13,16 +13,9 @@ outputs:
 ```
 
 ## Observations
-Observations can be provided in a number of ways.
+Observations can be provided in a number of ways. The easiest is to put them in a NetCDF file with the following format:
 
-### From existing Verif files
-Observations can be read from existing Verif NetCDF file. This file contains observations for a set of locations for a range of times. You can generate these files on your own, the standard is described here:
-
-https://github.com/WFRT/verif/wiki/Arranging-my-own-data
-
-It also reads a simplified version of these files that do not contain the leadtime dimension. Here is a minimum required file structure:
 ```bash
-
    netcdf format {
    dimensions:
       time = UNLIMITED;
@@ -37,3 +30,10 @@ It also reads a simplified version of these files that do not contain the leadti
       float obs(time, location);    // Observations
       }
 ```
+
+### From existing Verif files
+Observations can be read from existing Verif NetCDF file. This file contains observations for a set of locations for a range of times. You can generate these files on your own, the standard is described here:
+
+https://github.com/WFRT/verif/wiki/Arranging-my-own-data
+
+It also reads a simplified version of these files that do not contain the leadtime dimension. Here is a minimum required file structure:
