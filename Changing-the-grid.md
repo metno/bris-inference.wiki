@@ -1,0 +1,1 @@
+This page describes how to configure inference when the grid in the checkpoint is different than the dataset used.
