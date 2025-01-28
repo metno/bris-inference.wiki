@@ -4,6 +4,7 @@
   * [[Stretched-grid]]
   * [[Interpolation]]
   * [[Ensemble]]
+* [[Changing the grid]]
 * [[Outputs]]
   * [[NetCDF]]
   * [[Verification files]]
