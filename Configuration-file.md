@@ -1,8 +1,10 @@
 ## Overview
 
-Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hydra-core/) library. Validation is done with a [json schema](https://github.com/metno/bris-inference/blob/main/bris/schema/schema.json).
+Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hydra-core/) library. Validation is done on start-up using a [json schema](https://github.com/metno/bris-inference/blob/main/bris/schema/schema.json).
 
-## Defaults
+## Sections
+
+### Defaults
 
 ```
 defaults:
@@ -12,14 +14,14 @@ defaults:
 ```
 Hydra logging options.
 
-## Dates
+### Dates
 
 ```
 start_date: 2023-11-24T12:00:00
 end_date: 2023-11-24T18:00:00
 ```
 
-## Checkpoint
+### Checkpoint
 
 ```
 checkpoint_path: /lustre/storeB/project/nwp/bris/aram/ckpt/new-ref-SG-reduced-grid.ckpt
@@ -27,25 +29,25 @@ checkpoint_path: /lustre/storeB/project/nwp/bris/aram/ckpt/new-ref-SG-reduced-gr
 
 Absolute path to checkpoint file.
 
-## Leadtimes
+### Leadtimes
 
 ```
 leadtimes: 12
 ```
 
-## Timestep
+### Timestep
 
 ```
 timestep: 6h
 ```
 
-## Deterministic
+### Deterministic
 
 ```
 deterministic: True
 ```
 
-## Datasets
+### Datasets
 
 ```
 lam_dataset: ${hardware.paths.data}${hardware.files.lam_dataset}
@@ -53,6 +55,9 @@ global_dataset: ${hardware.paths.data}${hardware.files.global_dataset}
 ```
 
 Variables to refer to dataset path in config. Name is not used by Bris.
+
+
+
 
 
 ```
@@ -103,15 +108,6 @@ hardware:
 model:
   _target_: bris.model.BrisPredictor
   _convert_: all
-
-
-checkpoints:
-  - my_interpolator:
-    type: interpolator
-    path: interpolator.ckpt
-  - my_forecaster:
-    type: forecaster
-    path: forecast.ckpt
 
 routing:
   - decoder_index: 0
