@@ -4,7 +4,7 @@ Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hyd
 
 ## Sections
 
-### Defaults
+### Defaults - pre v0.1.1:
 
 ```
 defaults:
@@ -47,7 +47,7 @@ timestep: 6h
 deterministic: True
 ```
 
-### Datasets - Version v0.1.1:
+### Datasets - pre v0.1.1:
 
 ```
 lam_dataset: ${hardware.paths.data}${hardware.files.lam_dataset}
@@ -81,6 +81,16 @@ dataset:
 #### Multi-encoder / decoder
 
 TODO
+
+## Hydra specifics
+
+```
+  datamodule:
+    _target_: anemoi.training.data.dataset.NativeGridDataset
+    _convert_: all
+```
+
+`_target_` refers directly to a function that should be called.
 
 ### Undocumented
 
