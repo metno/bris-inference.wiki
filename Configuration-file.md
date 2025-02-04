@@ -47,9 +47,7 @@ timestep: 6h
 deterministic: True
 ```
 
-### Datasets
-
-Version v0.1.1:
+### Datasets - Version v0.1.1:
 
 ```
 lam_dataset: ${hardware.paths.data}${hardware.files.lam_dataset}
@@ -58,7 +56,7 @@ global_dataset: ${hardware.paths.data}${hardware.files.global_dataset}
 
 Variables to refer to dataset path in config. Name is not used by Bris.
 
-Post v0.1.1:
+### Datasets - Post v0.1.1:
 
 #### Global input grid
 
@@ -79,6 +77,12 @@ dataset:
 - When using cutout the LAM dataset should always be first and the global dataset second.
 - `min_distance_km` is not required. Should match configuration that was used to train model.
 - `adjust: all` is required when combining two datasets with different length and variables.
+
+#### Multi-encoder / decoder
+
+TODO
+
+### Undocumented
 
 ```
 # If the user wants to release GPU cache and memory
