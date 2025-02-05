@@ -1,18 +1,10 @@
 ## Overview
 
+This documentation follows `main`.
+
 Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hydra-core/) library. Validation is done on start-up using a [json schema](https://github.com/metno/bris-inference/blob/main/bris/schema/schema.json).
 
 ## Sections
-
-### Defaults - pre v0.1.1:
-
-```
-defaults:
-  - override hydra/job_logging: none
-  - override hydra/hydra_logging: none
-  - _self_
-```
-Hydra logging options.
 
 ### Dates
 
@@ -20,6 +12,8 @@ Hydra logging options.
 start_date: 2023-11-24T12:00:00
 end_date: 2023-11-24T18:00:00
 ```
+
+`start_date` is optional and will be calculated based on leadtimes, timestep and multistep in checkpoint if not given.
 
 ### Checkpoint
 
@@ -35,6 +29,8 @@ Absolute path to checkpoint file.
 leadtimes: 12
 ```
 
+Setting to 1 will simply copy input data to output data.
+
 ### Timestep
 
 ```
@@ -47,16 +43,9 @@ timestep: 6h
 deterministic: True
 ```
 
-### Datasets - pre v0.1.1:
+False (ensamble) is not yet implemented.
 
-```
-lam_dataset: ${hardware.paths.data}${hardware.files.lam_dataset}
-global_dataset: ${hardware.paths.data}${hardware.files.global_dataset}
-```
-
-Variables to refer to dataset path in config. Name is not used by Bris.
-
-### Datasets - Post v0.1.1:
+### Datasets
 
 #### Global input grid
 
@@ -74,6 +63,7 @@ dataset:
   min_distance_km: 0
   adjust: all
 ```
+
 - When using cutout the LAM dataset should always be first and the global dataset second.
 - `min_distance_km` is not required. Should match configuration that was used to train model.
 - `adjust: all` is required when combining two datasets with different length and variables.
