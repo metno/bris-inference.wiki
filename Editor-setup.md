@@ -21,7 +21,7 @@
 }
 ```
 
-## Test config for VSCode
+### Test config for VSCode
 
 .vscode/settings.json
 
