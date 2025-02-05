@@ -8,4 +8,5 @@
 * [[Outputs]]
   * [[NetCDF]]
   * [[Verification files]]
-* [[Editor setup]]
+* Development
+  * [[Editor setup]]
