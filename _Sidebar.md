@@ -8,3 +8,4 @@
 * [[Outputs]]
   * [[NetCDF]]
   * [[Verification files]]
+* [[Editor setup]]
