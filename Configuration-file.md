@@ -98,8 +98,6 @@ dataloader:
   num_workers: 1
   pin_memory: True
 
-  read_group_size: 1 #Do not change this, not implemented properly
-
   predict:
     cutout:
       - dataset: ${lam_dataset}
