@@ -37,14 +37,6 @@ Setting to 1 will simply copy input data to output data.
 timestep: 6h
 ```
 
-### Deterministic
-
-```
-deterministic: True
-```
-
-False (ensamble) is not yet implemented.
-
 ### Datasets
 
 #### Global input grid
