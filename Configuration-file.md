@@ -59,6 +59,7 @@ dataset:
 - When using cutout the LAM dataset should always be first and the global dataset second.
 - `min_distance_km` is not required. Should match configuration that was used to train model.
 - `adjust: all` is required when combining two datasets with different length and variables.
+- See https://anemoi.readthedocs.io/projects/datasets/en/latest/using/combining.html#combining-datasets for more info.
 
 #### Multi-encoder / decoder
 
