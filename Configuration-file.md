@@ -74,7 +74,7 @@ dataset:
   - dataset: /path/to/obs_2024120306.zarr
   adjust: ["start", "end"]    
 ```
-`zip` is used to combine two datasets along the time dimension. The example above combines a cutout dataset with an observation dataset.
+`zip` is used to combine two datasets along the time dimension. The example above combines a cutout dataset with a regular dataset. 
 
 ## Datamodule
 The dataset class used by datamodule is specified in the format required by hydras instantiate functionality. Example:
