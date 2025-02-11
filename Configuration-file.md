@@ -76,15 +76,30 @@ dataset:
 ```
 `zip` is used to combine two datasets that do not match along the variable or coordinate dimensions along the time dimension. The example above combines a cutout dataset with an observation dataset.
 
-## Hydra specifics
+## Datamodule
+The dataset class used by datamodule is specified in the format required by hydras instantiate functionality. Example:
 
 ```
+dataloader:
   datamodule:
-    _target_: anemoi.training.data.dataset.NativeGridDataset
+    _target_: bris.data.dataset.NativeGridDataset
     _convert_: all
 ```
 
-`_target_` refers directly to a function that should be called. `NativeGridDataset` is used for single encoder/decoder models. `ZipDataset` is used for multi-encoder/decoder models.
+`_target_` refers directly to the class that should be instantiated. There are currently two supported dataset classes:
+- `bris.data.dataset.NativeGridDataset` is used for single encoder/decoder models. 
+- `bris.data.dataset.ZipDataset` is used for multi-encoder/decoder models.
+
+## Model
+The model wrapper class used is specified in the format required by hydras instantiate functionality. Example:
+```
+model:
+  _target_: bris.model.BrisPredictor
+  _convert_: all
+```
+There are currently two supported models:
+- `bris.model.BrisPredictor` is used for single encoder/decoder models. 
+- `bris.model.MultiEncDecPredictor` is used for multi-encoder/decoder models.
 
 ## Routing
 
