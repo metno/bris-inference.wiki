@@ -12,8 +12,7 @@ Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hyd
 start_date: 2023-11-24T12:00:00
 end_date: 2023-11-24T18:00:00
 ```
-
-`start_date` is optional and will be calculated based on leadtimes, timestep and multistep in checkpoint if not given.
+start and end date for the inference period. Will produce one forecast starting from each starting state in `[start_date : frequency : end_date]`, where `frequency` should match the time step of the model. `start_date` is optional and if not provided only one forecast from the starting state at `end_date` will be produced.
 
 ### Checkpoint
 
@@ -29,15 +28,17 @@ Absolute path to checkpoint file.
 leadtimes: 12
 ```
 
-Setting to 1 will simply copy input data to output data.
+Number of leadtimes (model time steps) in each forecast. Analysis is included in the forecast as leadtime 0. 
 
-### Timestep
+### Frequency
 
 ```
-timestep: 6h
+frequency: 6h
 ```
+Frequency by which the inference dataset is sampled when sending data to the model. Useful for instance when using a 1h frequency dataset to run inference on a 6h time step model.
 
-### Datasets
+### Dataset
+Anemoi-datasets recipe to open the inference dataset. Should match what was used to train the model. 'start', 'end' and 'frequency' will be adjusted using the above config options. Examples below:
 
 #### Global input grid
 
@@ -62,8 +63,18 @@ dataset:
 - See https://anemoi.readthedocs.io/projects/datasets/en/latest/using/combining.html#combining-datasets for more info.
 
 #### Multi-encoder / decoder
-
-TODO
+```
+dataset:
+  zip:
+  - cutout:
+    - dataset: /path/to/meps_2024120306.zarr
+    - dataset: /path/to/hres_2024120306.zarr
+    min_distance_km: 0
+    adjust: all
+  - dataset: /path/to/obs_2024120306.zarr
+  adjust: ["start", "end"]    
+```
+`zip` is used to combine two datasets that do not match along the variable or coordinate dimensions along the time dimension. The example above combines a cutout dataset with an observation dataset.
 
 ## Hydra specifics
 
@@ -73,7 +84,7 @@ TODO
     _convert_: all
 ```
 
-`_target_` refers directly to a function that should be called.
+`_target_` refers directly to a function that should be called. `NativeGridDataset` is used for single encoder/decoder models. `ZipDataset` is used for multi-encoder/decoder models.
 
 ## Routing
 
