@@ -12,7 +12,7 @@ Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hyd
 start_date: 2023-11-24T12:00:00
 end_date: 2023-11-24T18:00:00
 ```
-Start and end date for the inference period. Will produce one forecast starting from each starting state in `[start_date : frequency : end_date]`, where `frequency` should match the time step of the model. `start_date` is optional and if not provided only one forecast from the starting state at `end_date` will be produced.
+Start and end date for the inference period. One forecast will be produced from each starting state in `[start_date : frequency : end_date]`, where `frequency` should match the time step of the model. `start_date` is optional and if not provided only one forecast from the starting state at `end_date` will be produced.
 
 ### Checkpoint
 
