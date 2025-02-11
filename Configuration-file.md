@@ -38,7 +38,7 @@ frequency: 6h
 Frequency by which the inference dataset is sampled when sending data to the model. Useful for instance when using a 1h frequency dataset to run inference on a 6h time step model.
 
 ### Dataset
-Anemoi-datasets recipe to open the inference dataset. Should match what was used to train the model. 'start', 'end' and 'frequency' will be adjusted using the above config options. Examples below:
+Anemoi-datasets recipe to open the inference dataset. Examples below:
 
 #### Global input grid
 
