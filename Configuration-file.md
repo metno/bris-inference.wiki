@@ -125,12 +125,10 @@ Where to route output. Domain_index refers to input dataset. In this example `do
 
 ```
 routing:
-  - decoder_index: 0
-    domain_index: 0
-    outputs:
+  - outputs:
+    ...
       - netcdf:
-          filename_pattern: template_pred_%Y%m%dT%HZ.nc
-          variables: [u_eastward_1,v_northward_1,temperature_1,salinity_1,zeta]
+          ...
           mask_file: /path/to/surface_mask.nc
           mask_field: land_binary_mask
           domain_name: norkyst_v3
