@@ -121,6 +121,22 @@ routing:
 
 Where to route output. Domain_index refers to input dataset. In this example `domain_index: 1` refers to the global dataset.
 
+## Masking
+
+```
+routing:
+  - decoder_index: 0
+    domain_index: 0
+    outputs:
+      - netcdf:
+          filename_pattern: template_pred_%Y%m%dT%HZ.nc
+          variables: [u_eastward_1,v_northward_1,temperature_1,salinity_1,zeta]
+          mask_file: /path/to/surface_mask.nc
+          mask_field: land_binary_mask
+          domain_name: norkyst_v3
+```
+
+Example for masking away land in output.
 
 ### Undocumented
 
