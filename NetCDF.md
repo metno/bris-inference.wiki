@@ -15,3 +15,5 @@ If `variables` are provided, a subset of the full variable list will be produced
 `extra_variables` is a list of variables to derive. Currently 10si is the only variable supported, which computed wind speed from 10u and 10v. If this is not provided, no variables are derived.
 
 If the domain that is being written is one on a rectangular domain (i.e. the anemoi dataset has a field shape), then a gridded NetCDF file (with x and y dimensions) will automatically be produced. Otherwise (e.g. an octahedral grid), a field with a single location dimension will be produced.
+
+See more examples in [[Configuration-file]]
