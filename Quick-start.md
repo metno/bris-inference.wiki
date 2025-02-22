@@ -2,11 +2,11 @@
 
 To run checkpoints created by the Anemoi repositories (anemoi-training, anemoi-models, anemoi-graphs) install bris-inference using instructions in [Readme](https://github.com/metno/bris-inference/blob/main/README.md).
 
-To run checkpoints created by the older source code (aifs-mono), change install command to:
+To run checkpoints created by the older source code (aifs-mono), install as above but add these commands to overwrite anemoi-models and to install the aifs package:
 
 ```python
-pip install ".[legacy]"
-```
+pip install git+https://github.com/metno/anemoi-models.git@feature/fix-memory-inference-chunking
+pip install git+ssh://git@github.com/metno/aifs-mono.git@production```
 
 You will need access to the internal repo [aifs-mono](https://github.com/metno/aifs-mono).
 
