@@ -7,6 +7,7 @@ To run checkpoints created by the older source code (aifs-mono), install as abov
 ```python
 pip install git+https://github.com/metno/anemoi-models.git@feature/fix-memory-inference-chunking
 pip install git+ssh://git@github.com/metno/aifs-mono.git@production```
+```
 
 You will need access to the internal repo [aifs-mono](https://github.com/metno/aifs-mono).
 
