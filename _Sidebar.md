@@ -8,5 +8,6 @@
 * [[Outputs]]
   * [[NetCDF]]
   * [[Verification files]]
+* [[AIFS-mono support]]
 * Development
   * [[Editor setup]]
