@@ -12,7 +12,7 @@ outputs:
             filename: observation_file.nc
 ```
 
-A Verif file can be produced for a single variable, which is defined by `variable`. This must be the name of a variable that the model produces.
+A Verif file can be produced for a single variable, which is defined by `variable`. This must be the name of a variable that the model produces. This can also be used for the 'extra_variable' "ws".
 
 `filename` is the name of the output file.
 `obs_sources` is a list of observation sources, described next.
