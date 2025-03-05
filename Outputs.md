@@ -1,4 +1,4 @@
-Data from the model is send to output writers, defined by a routing configuration:
+Data from the model is send to output writers, defined by a [routing configuration](https://github.com/metno/bris-inference/wiki/Configuration-file#routing):
 
 ```yaml
 routing
