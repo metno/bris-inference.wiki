@@ -55,4 +55,4 @@ outputs:
             dataset: ${verif_dataset}            
             variable: 2t
 ```
-In the above example we sub-sample the verif dataset using the anemoi-datasets functions ´thinning´ and ´trim_edge´. Bris inference will interpolate the prediction to the points in ´verif_dataset´ (or compare directly if the coordinates are in the prediction output).  
+In the above example we sub-sample the verif dataset using the anemoi-datasets functions `thinning` and `trim_edge`. Bris inference will interpolate the prediction to the points in `verif_dataset` (or compare directly if the coordinates are in the prediction output).  
