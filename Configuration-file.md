@@ -119,7 +119,7 @@ routing:
           variables: [2t, 2d]
 ```
 
-Where to route output. Domain_index refers to input dataset. In this example `domain_index: 1` refers to the global dataset.
+Where to route output. Domain_index refers to input dataset. In this example `domain_index: 0` refers to the LAM, while `domain_index: 1` refers to the global dataset.
 
 ## Masking
 
