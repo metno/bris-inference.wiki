@@ -1,4 +1,4 @@
-Bris-inference can generate verification files compatible with the Verif program (https://github.com/WFRT/verif). These files contain both forecasts and observations for point locations and together with the Veeif tools let's you do extensive analysis of the performance of the model.
+Bris-inference can generate verification files compatible with the Verif program (https://github.com/WFRT/verif). These files contain both forecasts and observations for point locations and together with the Verif tools let's you do extensive analysis of the performance of the model.
 
 This can be configured by adding a Verif output in the config file:
 
@@ -37,3 +37,22 @@ However, Bris inference can also parse NetCDF files with a simpler format, conta
       float obs(time, location);    // Observations
       }
 ```
+## Verification against analysis
+Bris inference can also be used to generate Verif files that compare forecast to the analysis (validation/test data). This is done by specifying an Anemoi zarr dataset as source to the verif output:
+```yaml
+verif_dataset:
+  dataset:
+    dataset: PATH_TO_DATASET
+    trim_edge: 160
+  thinning: 20
+
+outputs:
+  - verif:
+      filename: output_filename.nc
+      variable: 2t
+      obs_sources:
+        - anemoidataset:
+            dataset: ${verif_dataset}            
+            variable: 2t
+```
+In the above example we sub-sample the verif dataset using the anemoi-datasets functions ´thinning´ and ´trim_edge´. Bris inference will interpolate the prediction to the points in ´verif_dataset´ (or compare directly if the coordinates are in the prediction output).  
