@@ -4,9 +4,9 @@ This documentation follows `main`.
 
 Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hydra-core/) library. Validation is done on start-up using a [json schema](https://github.com/metno/bris-inference/blob/main/bris/schema/schema.json).
 
-## Sections
+Sections of the config follows.
 
-### Dates
+## Dates
 
 ```
 start_date: 2023-11-24T12:00:00
@@ -14,7 +14,7 @@ end_date: 2023-11-24T18:00:00
 ```
 Start and end date for the inference period. One forecast will be produced from each starting state in `[start_date : frequency : end_date]`, where `frequency` should match the time step of the model. `start_date` is optional and if not provided only one forecast from the starting state at `end_date` will be produced.
 
-### Checkpoint
+## Checkpoint
 
 ```
 checkpoint_path: /lustre/storeB/project/nwp/bris/aram/ckpt/new-ref-SG-reduced-grid.ckpt
@@ -22,7 +22,7 @@ checkpoint_path: /lustre/storeB/project/nwp/bris/aram/ckpt/new-ref-SG-reduced-gr
 
 Absolute path to checkpoint file.
 
-### Leadtimes
+## Leadtimes
 
 ```
 leadtimes: 12
@@ -30,23 +30,23 @@ leadtimes: 12
 
 Number of leadtimes (model time steps) in each forecast. Analysis is included in the forecast as leadtime 0. 
 
-### Frequency
+## Frequency
 
 ```
 frequency: 6h
 ```
 Frequency by which the inference dataset is sampled when sending data to the model. Useful for instance when using a 1h frequency dataset to run inference on a 6h time step model.
 
-### Dataset
+## Dataset
 Anemoi-datasets recipe to open the inference dataset. Examples below:
 
-#### Global input grid
+### Global input grid
 
 ```
 dataset: /path/to/hres_2024120306.zarr
 ```
 
-#### Stretched input grid
+### Stretched input grid
 
 ```
 dataset:
@@ -62,7 +62,7 @@ dataset:
 - `adjust: all` is required when combining two datasets with different length and variables.
 - See https://anemoi.readthedocs.io/projects/datasets/en/latest/using/combining.html#combining-datasets for more info.
 
-#### Multi-encoder / decoder
+### Multi-encoder / decoder
 ```
 dataset:
   zip:
