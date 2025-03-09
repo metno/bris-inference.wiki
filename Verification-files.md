@@ -55,4 +55,8 @@ outputs:
             dataset: ${verif_dataset}            
             variable: 2t
 ```
-In the above example we sub-sample the verif dataset using the anemoi-datasets functions `thinning` and `trim_edge`. Bris inference will interpolate the prediction to the points in `verif_dataset` (or compare directly if the coordinates are in the prediction output).  
+In the above example we sub-sample the verif dataset using the anemoi-datasets functions `thinning` and `trim_edge`. Bris inference will interpolate the prediction to the points in `verif_dataset` (or compare directly if the coordinates are in the prediction output).
+
+## Maximum interpolation distance
+
+This output will interpolate the forecast fields to each observation point. In some cases, these observation points can be way outside the forecast field (for example if global observations are used to verify regional forecasts). This is not ideal for verifying the forecasts. This can be alleviated by setting `max_distance` to a distance in meters, which will throw out observation points that are too far away from the nearest forecast grid point.
