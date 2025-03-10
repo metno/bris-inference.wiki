@@ -85,8 +85,20 @@ py312
 
 ### Formatting
 
-ruff_reformat
-ruff_check
-prospector
-ruff_checkformat
+Formatting is checked with [[The Ruff Formatter](https://docs.astral.sh/ruff/formatter/).
+
+CI will run ruff_checkformat which only gives a pass/fail. You will have to run the actual formatting using `tox -e ruff_reformat`, and then commit it.
+
+### Lint
+
+Linting is done with [The Ruff Linter](https://docs.astral.sh/ruff/linter/). isort-errors will be auto-fixed, other errors will be reported. All must validate before push.
+
+`tox -e ruff_check`
+
+### Typing
+
 mypy
+
+### Prospector
+
+prospector
