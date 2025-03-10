@@ -77,7 +77,7 @@ py311
 py312
 ```
 
-[pytest](https://docs.pytest.org/en/stable/) will run unit tests in all python versions between 3.10 and 3.12 that are available on the system. CI use 3.10.
+[pytest](https://docs.pytest.org/en/stable/) will run unit tests in all python versions between 3.10 and 3.12 that are available on the system. Our [CI](https://github.com/metno/bris-inference/blob/main/.github/workflows/python-package.yml) use 3.10.
 
 ### Security
 
