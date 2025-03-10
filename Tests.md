@@ -4,6 +4,8 @@ We run tests via [Tox](https://tox.wiki/). Tox will set up a separate environmen
 
 ## Installation ##
 
+Python 3.10-3.12 tested.
+
 From toml file:
 
 `$ pip install ".[tests]"`
