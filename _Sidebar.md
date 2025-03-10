@@ -1,5 +1,6 @@
 * [[Quick start]]
 * [[Configuration file]]
+* [[Training]]
 * Modes
   * [[Stretched-grid]]
   * [[Interpolation]]
