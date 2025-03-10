@@ -67,7 +67,7 @@ All checks passed!
   congratulations :) (11.69 seconds)
 ```
 
-## Details
+## Details for each test
 
 ### Unit tests
 
@@ -77,7 +77,7 @@ py311
 py312
 ```
 
-[pytest](https://docs.pytest.org/en/stable/) will run unit tests in all python versions between 3.10 and 3.12 that are available on the system.
+[pytest](https://docs.pytest.org/en/stable/) will run unit tests in all python versions between 3.10 and 3.12 that are available on the system. CI use 3.10.
 
 ### Security
 
