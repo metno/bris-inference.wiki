@@ -1,4 +1,6 @@
-We run tests via [Tox](https://tox.wiki/).
+## Overview
+
+We run tests via [Tox](https://tox.wiki/). Tox will set up a separate environment for each test in `.tox`. This directory can be deleted, as tox will reinstall it on-demand.
 
 ## Installation ##
 
@@ -25,6 +27,26 @@ ruff_checkformat
 mypy
 ```
 
+## Disk usage
+
+Only some of the tests need a full installation:
+
+```
+$ du -hsc .tox/*
+41M	.tox/bandit
+63M	.tox/mypy
+6,7G	.tox/prospector
+12K	.tox/py310
+12K	.tox/py311
+6,7G	.tox/py312
+41M	.tox/ruff_check
+41M	.tox/ruffcheck
+41M	.tox/ruff_checkformat
+41M	.tox/ruffformat
+41M	.tox/ruffformat_check
+41M	.tox/ruff_reformat
+```
+
 ## Run default tests
 
 ```
@@ -44,3 +66,27 @@ All checks passed!
   ruff_check: OK (0.05=setup[0.01]+cmd[0.05] seconds)
   congratulations :) (11.69 seconds)
 ```
+
+## Details
+
+### Unit tests
+
+```
+py310
+py311
+py312
+```
+
+[pytest](https://docs.pytest.org/en/stable/) will run unit tests in all python versions between 3.10 and 3.12 that are available on the system.
+
+### Security
+
+[bandit](https://bandit.readthedocs.io/en/latest/) will check for known security issues in the code (not in libraries), like writing files to a shared temporary directory.
+
+### Formatting
+
+ruff_reformat
+ruff_check
+prospector
+ruff_checkformat
+mypy
