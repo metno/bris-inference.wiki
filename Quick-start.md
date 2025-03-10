@@ -21,6 +21,8 @@ Simple training on a workstation:
 SLURM_GPUS_PER_NODE=1 SLURM_NNODES=1 ANEMOI_BASE_SEED=1234 anemoi-training train --config-name train_minimal
 ```
 
+See [[Training]] for more.
+
 ## Run an example inference
 
 ```shell
