@@ -35,7 +35,7 @@ Only some of the tests need a full installation:
 $ du -hsc .tox/*
 41M	.tox/bandit
 63M	.tox/mypy
-34M	.tox/prospector
+6,7G	.tox/prospector
 12K	.tox/py310
 12K	.tox/py311
 6,7G	.tox/py312
