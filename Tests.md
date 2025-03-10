@@ -97,8 +97,8 @@ Linting is done with [The Ruff Linter](https://docs.astral.sh/ruff/linter/). iso
 
 ### Typing
 
-mypy
+Type checking with mypy is still a work in process.
 
 ### Prospector
 
-prospector
+Other code issues with `prospector` is still a work in process.
