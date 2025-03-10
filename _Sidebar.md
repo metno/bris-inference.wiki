@@ -11,3 +11,4 @@
 * [[AIFS-mono support]]
 * Development
   * [[Editor setup]]
+  * [[Tests]]
