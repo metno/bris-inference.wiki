@@ -4,6 +4,8 @@ How to train a model for use with Bris-inference using [anemoi-training](https:/
 
 ## CPU training of a small test model
 
+Running `tox -e train` should do this automatically. See [Tests](https://github.com/metno/bris-inference/wiki/Tests#train)
+
 - Fetch sample dataset from https://github.com/metno/bris-test-data/
 - Create a config pointing to dataset based on [train_cpu_test.yaml](https://github.com/metno/bris-inference/blob/main/config/train_cpu_test.yaml).
 - Install [anemoi-training](https://pypi.org/project/anemoi-training/)
