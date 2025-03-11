@@ -27,6 +27,7 @@ ruff_check
 prospector
 ruff_checkformat
 mypy
+train
 ```
 
 ## Disk usage
@@ -47,6 +48,7 @@ $ du -hsc .tox/*
 41M	.tox/ruffformat
 41M	.tox/ruffformat_check
 41M	.tox/ruff_reformat
+6,8G	.tox/train
 ```
 
 ## Run default tests
@@ -104,3 +106,7 @@ Type checking with mypy is still a work in process.
 ### Prospector
 
 Other code issues with `prospector` is still a work in process.
+
+### Train
+
+Will train 🚂 a test model using a synthetic dataset from github. Slow!
