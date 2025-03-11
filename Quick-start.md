@@ -13,16 +13,6 @@ pip install git+ssh://git@github.com/metno/aifs-mono.git@production```
 
 You will need access to the internal repo [aifs-mono](https://github.com/metno/aifs-mono).
 
-## Train a model
-
-Simple training on a workstation:
-
-```shell
-SLURM_GPUS_PER_NODE=1 SLURM_NNODES=1 ANEMOI_BASE_SEED=1234 anemoi-training train --config-name train_minimal
-```
-
-See [[Training]] for more.
-
 ## Run an example inference
 
 ```shell
