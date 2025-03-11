@@ -2,7 +2,7 @@
 
 How to train a model for use with Bris-inference
 
-## Test-only CPU training of a small, useless model
+## CPU training of a small, useless test model
 
 - Fetch sample dataset from https://github.com/metno/bris-test-data/
 - Create a config pointing to dataset
