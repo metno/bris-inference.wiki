@@ -9,6 +9,7 @@ Before you can run bris-inference you will need
 - a dataset
 - a checkpoint
 - a graph
+- the same version of bris-inference that the checkpoint was created with
 
 ## Dependencies
 
