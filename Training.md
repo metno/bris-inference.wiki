@@ -12,4 +12,4 @@ How to train a model for use with Bris-inference using [anemoi-training](https:/
 
 ## Production training
 
-See anemoi-training docs.
+See [anemoi-training](https://anemoi.readthedocs.io/projects/training/) and [anemoi-datasets](https://anemoi.readthedocs.io/projects/datasets/) docs.
