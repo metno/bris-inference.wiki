@@ -1,6 +1,6 @@
 ## Overview
 
-How to train a model for use with Bris-inference
+How to train a model for use with Bris-inference using [anemoi-training](https://anemoi.readthedocs.io/projects/training/en/latest/)
 
 ## CPU training of a small, useless test model
 
