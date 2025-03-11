@@ -1,4 +1,16 @@
-## Installation
+## Requirements
+
+Before you can [train](Training) a model you will need
+
+- a dataset
+
+Before you can run bris-inference you will need
+
+- a dataset
+- a checkpoint
+- a graph
+
+## Dependencies
 
 To run checkpoints created by the Anemoi repositories (anemoi-training, anemoi-models, anemoi-graphs) install bris-inference using instructions in [Readme](https://github.com/metno/bris-inference/blob/main/README.md).
 
@@ -12,9 +24,3 @@ pip install git+ssh://git@github.com/metno/aifs-mono.git@production```
 ```
 
 You will need access to the internal repo [aifs-mono](https://github.com/metno/aifs-mono).
-
-## Run an example inference
-
-```shell
-bris --config config_example.yaml
-```
