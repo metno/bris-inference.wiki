@@ -110,3 +110,5 @@ Other code issues with `prospector` is still a work in process.
 ### Train
 
 Will train 🚂 a test model using a synthetic dataset from github. Slow!
+
+Requires `wget` `unzip` `git`
