@@ -17,17 +17,20 @@ Manually in your virtual environment:
 ## List available tests
 
 ```
-$ tox -a
-py310
-py311
-py312
-bandit
-ruff_reformat
-ruff_check
-prospector
-ruff_checkformat
-mypy
-train
+tox l
+default environments:
+py310            -> Run pytest, coverage.
+py311            -> Run pytest, coverage.
+py312            -> Run pytest, coverage.
+bandit           -> "Check for security issues. Ignoring asserts for now."
+ruff_reformat    -> "Reformat code with ruff format, a Python formatter like black."
+ruff_check       -> "Run ruff check, a Python linter. Auto-fix only isort, see pyproject.toml."
+
+additional environments:
+prospector       -> "Run static analysis using prospector, don't fail on errors"
+ruff_checkformat -> "Run ruff format and complain on changes"
+mypy             -> "Check typing with mypy. Only warn, don't fail on errors."
+train            -> "Run a test training. Will download data from github. Slow and large! May take about 15 minutes. Result end up in .tox/train/tmp/training-output"
 ```
 
 ## Disk usage
