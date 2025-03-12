@@ -17,7 +17,7 @@ Manually in your virtual environment:
 ## List available tests
 
 ```
-tox l
+$ tox l
 default environments:
 py310            -> Run pytest, coverage.
 py311            -> Run pytest, coverage.
