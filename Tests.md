@@ -114,4 +114,8 @@ Other code issues with `prospector` is still a work in process.
 
 Will train 🚂 a test model using a synthetic dataset from github. Slow!
 
-Requires `wget` `unzip` `git`
+Requires `wget` `unzip` `git`. Will download about 80 MB from github first time.
+
+### Inference
+
+Will run a test inference on CPU using results from previous test (`train`).
