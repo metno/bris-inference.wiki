@@ -112,10 +112,10 @@ Other code issues with `prospector` is still a work in process.
 
 ### Train
 
-Will train 🚂 a test model using a synthetic dataset from github. Slow!
+Run a test training on synthetic data. Will download 80 MB from github. Slow! Will take about 5 minutes. Result end up in .tox/train/tmp/training-output
 
-Requires `wget` `unzip` `git`. Will download about 80 MB from github first time.
+Requires `wget` `unzip` `git`.
 
 ### Inference
 
-Will run a test inference on CPU using results from previous test (`train`).
+Run a test inference. Requires `tox -e train` to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated.
