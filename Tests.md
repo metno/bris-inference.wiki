@@ -30,7 +30,8 @@ additional environments:
 prospector       -> "Run static analysis using prospector, don't fail on errors"
 ruff_checkformat -> "Run ruff format and complain on changes"
 mypy             -> "Check typing with mypy. Only warn, don't fail on errors."
-train            -> "Run a test training. Will download data from github. Slow and large! May take about 15 minutes. Result end up in .tox/train/tmp/training-output"
+train            -> "Run a test training on synthetic data. Will download 80 MB from github. Slow! Will take about 5 minutes. Result end up in .tox/train/tmp/training-output"
+inference        -> "Run a test inference. Requires 'tox -e train' to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated."
 ```
 
 ## Disk usage
@@ -40,18 +41,15 @@ Only some of the tests need a full installation:
 ```
 $ du -hsc .tox/*
 41M	.tox/bandit
+6,7G	.tox/inference
 63M	.tox/mypy
 6,7G	.tox/prospector
 12K	.tox/py310
 12K	.tox/py311
 6,7G	.tox/py312
 41M	.tox/ruff_check
-41M	.tox/ruffcheck
-41M	.tox/ruff_checkformat
-41M	.tox/ruffformat
-41M	.tox/ruffformat_check
 41M	.tox/ruff_reformat
-6,8G	.tox/train
+7,0G	.tox/train
 ```
 
 ## Run default tests
