@@ -1,5 +1,6 @@
 * [[Quick start]]
 * [[Configuration file]]
+* [[Checkpoints]]
 * [[Training]]
 * Modes
   * [[Stretched-grid]]
