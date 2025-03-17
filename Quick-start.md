@@ -8,7 +8,7 @@ Before you can run bris-inference you will need
 
 - a dataset
 - a checkpoint
-- the same version of bris-inference that the checkpoint was created with
+- modules matching what the checkpoint was created with. See [Checkpoints].
 
 ## Dependencies
 
