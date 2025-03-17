@@ -38,7 +38,7 @@ frequency: 6h
 Frequency by which the inference dataset is sampled when sending data to the model. Useful for instance when using a 1h frequency dataset to run inference on a 6h time step model.
 
 ## Dataset
-Anemoi-datasets recipe to open the inference dataset. Examples below:
+Anemoi-datasets recipe to open the inference dataset. The dataset must contain pronostic variables needed by the model. It does not need to provide diagnostic variables nor static forcings (such as insolation) as these can be computed on the fly. The order of variables in the dataset does also not need to match the expected order of the model, as bris-inference will automatically order the variables. Examples below:
 
 ### Global input grid
 
