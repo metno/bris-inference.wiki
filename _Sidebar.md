@@ -2,10 +2,6 @@
 * [[Configuration file]]
 * [[Checkpoints]]
 * [[Training]]
-* Modes
-  * [[Stretched-grid]]
-  * [[Interpolation]]
-  * [[Ensemble]]
 * [[Changing the grid]]
 * [[Outputs]]
   * [[NetCDF]]
