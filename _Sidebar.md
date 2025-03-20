@@ -10,3 +10,4 @@
 * Development
   * [[Editor setup]]
   * [[Tests]]
+* [[Error messages]]
