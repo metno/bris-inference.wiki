@@ -16,3 +16,7 @@ See https://github.com/metno/bris-inference/issues/99
 [rank0]:     raise AttributeError(
 [rank0]: AttributeError: 'GraphTransformerMapperBlock' object has no attribute 'layer_norm1'. Did you mean: 'layer_norm_mlp'?
 ```
+
+### Problems running on Apple ARM
+
+See https://github.com/metno/bris-inference/issues/85
