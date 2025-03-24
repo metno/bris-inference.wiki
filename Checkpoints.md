@@ -1,6 +1,6 @@
 ## Overview
 
-Anemoi writes metadata to [pytorch checkpoint files](https://anemoi.readthedocs.io/projects/utils/en/latest/modules/checkpoints.html). These files contain model weights, ...
+Anemoi writes metadata to [pytorch checkpoint files](https://anemoi.readthedocs.io/projects/utils/en/latest/modules/checkpoints.html). These files contain model weights, metadata, pickled python code, ...
 
 ## Inspect
 
