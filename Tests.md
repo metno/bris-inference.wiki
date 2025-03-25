@@ -126,6 +126,6 @@ Run a test training on synthetic data. Slow! Will take about 5 minutes. Result e
 
 ### Inference
 
-Depends on trainingdata.
+Depends on `trainingdata` and `training` to have run successfully.
 
-Run a test inference. Requires `tox -e train` to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated.
+Run a test inference. Result end up in .tox/inference/tmp/. No usable data is generated.
