@@ -31,6 +31,7 @@ Options:
 - `switch_graph`: Optional, used to change the graph during inference to produce forecasts for a different output grid than the one used during training.
 
 **Combined forecaster interpolator [not currently implemented]**
+
 To run the forecaster combined with an interpolator, where the interpolator uses output from the forecaster, the two checkpoints are specified in the config as follows:
 ```
 checkpoints:
