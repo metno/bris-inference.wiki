@@ -30,7 +30,7 @@ Options:
 - `static_forcings_dataset`: Optional, dataset with static forcings. Not needed if these forcings are already in the inference dataset.
 - `switch_graph`: Optional, used to change the graph during inference to produce forecasts for a different output grid than the one used during training.
 
-_Combined forecaster interpolator_
+*Combined forecaster interpolator*
 
 
 ## Frequency
