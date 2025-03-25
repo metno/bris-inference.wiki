@@ -19,7 +19,7 @@ Dictionairy of checkpoints to be used. For a regular auto-regressive forecasting
 ```
 checkpoints:
   forecaster:
-    checkpoint_path: path/forecaster.ckpt
+    checkpoint_path: /path/to/forecaster.ckpt
     leadtimes: 12
     static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe
     switch_graph: #Optional, full path to graph .pt file
@@ -37,7 +37,7 @@ checkpoints:
   forecaster:
     ... see above ...
   interpolator
-    checkpoint_path: path/interpolator.ckpt
+    checkpoint_path: /path/to/interpolator.ckpt
     leadtimes: 6
     static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe
     switch_graph: #Optional, full path to graph .pt file
