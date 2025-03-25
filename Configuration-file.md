@@ -15,7 +15,7 @@ end_date: 2023-11-24T18:00:00
 Start and end date for the inference period. One forecast will be produced from each starting state in `[start_date : frequency : end_date]`, where `frequency` should match the time step of the model. `start_date` is optional and if not provided only one forecast from the starting state at `end_date` will be produced.
 
 ## Checkpoints
-
+Dictionairy of checkpoints to be used. For a regular auto-regressive forecasting checkpoint use `forecaster` like the example below:
 ```
 checkpoints:
   forecaster:
@@ -24,16 +24,11 @@ checkpoints:
     static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe
     switch_graph: #Optional, full path to graph .pt file
 ```
-
-Absolute path to checkpoint file.
-
-## Leadtimes
-
-```
-leadtimes: 12
-```
-
-Number of leadtimes (model time steps) in each forecast. Analysis is included in the forecast as leadtime 0. 
+Options:
+- `checkpoint_path`: Required, full path to checkpoint
+- `leadtimes`: Required, Number of leadtimes (model time steps) in each forecast. Analysis is included in the forecast as leadtime 0.
+- `static_forcings_dataset`: Optional, dataset with static forcings. Not needed if these forcings are already in the inference dataset.
+- `switch_graph`: Optional, used to change the graph during inference to produce forecasts for a different output grid than the one used during training.
 
 ## Frequency
 
