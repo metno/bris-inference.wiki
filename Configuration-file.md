@@ -27,11 +27,22 @@ checkpoints:
 Options:
 - `checkpoint_path`: Required, full path to checkpoint
 - `leadtimes`: Required, Number of leadtimes (model time steps) in each forecast. Analysis is included in the forecast as leadtime 0.
-- `static_forcings_dataset`: Optional, dataset with static forcings. Not needed if these forcings are already in the inference dataset.
+- `static_forcings_dataset`: Optional, dataset with static forcings. Not needed if these forcings are already in the inference dataset. [not currently implemented]
 - `switch_graph`: Optional, used to change the graph during inference to produce forecasts for a different output grid than the one used during training.
 
-**Combined forecaster interpolator**
-
+**Combined forecaster interpolator [not currently implemented]**
+To run the forecaster combined with an interpolator, where the interpolator uses output from the forecaster, the two checkpoints are specified in the config as follows:
+```
+checkpoints:
+  forecaster:
+    ... see above ...
+  interpolator
+    checkpoint_path: /lustre/storeB/project/nwp/bris/aram/ckpt/new-ref-SG-reduced-grid.ckpt
+    leadtimes: 6
+    static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe
+    switch_graph: #Optional, full path to graph .pt file
+```
+The options for the interpolator are the same as for the forecaster, except leadtimes now specifies how many leadtimes in the forecasting model you wish to interpolate between. E.g: with a 6 hour forecasting model and a 1 hour interpolation model, using 12 forecaster leadtimes and 6 interpolator leadtimes will give hourly resolution out to hour 36 and 6 hour resolution to hour 66.
 
 ## Frequency
 
