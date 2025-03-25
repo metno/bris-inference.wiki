@@ -2,7 +2,7 @@
 
 This page outlines the process for configuring inference when the graph structure in the model checkpoint differs from the dataset used.  
 
-During inference, users have the flexibility to modify the internal graph/grid within the model. This functionality is supported because the model is graph-agnostic, allowing users to specify a separate configuration key, `graph`, to enable this feature. The `graph` key should contain the path to an alternative graph file. When the internal graph is changed, the model undergoes the following process:  
+During inference, users have the flexibility to modify the internal graph/grid within the model. This functionality is supported because the model is graph-agnostic, allowing users to specify a separate configuration key, `switch_graph`, to enable this feature. The `switch_graph` key should contain the path to an alternative graph file. When the internal graph is changed, the model undergoes the following process:  
 
 1. The model is rebuilt with the new graph structure.  
 2. The checkpoint’s model weights are reassigned to the newly constructed model.  
@@ -13,9 +13,12 @@ During inference, users have the flexibility to modify the internal graph/grid w
 start_date: YYYY-MM-DDTHH:MM:SS  
 end_date: YY-MM-DDTHH:MM:SS  
 
-checkpoint_path: /foo/bar/baz/model-checkpoint.pt  
+checkpoints:
+  forecaster:
+    checkpoint_path: /foo/bar/baz/model-checkpoint.pt
+    leadtimes: 12
+    switch_graph: /foo/bar/baz/graphs/NEW-GRAPH.pt # <- this line will trigger update_graph
 
-leadtimes: 12  
 frequency: 6h  
 
 global_land_dataset: ${datasets}/DATASET_NAME  
@@ -24,8 +27,6 @@ global_atm_dataset: ${datasets}/DATASET_NAME
 workdir: /foo/bar/baz/workdir  
 datasets: /foo/bar/baz/datasets/  
 output: /foo/bar/baz/output  
-
-graph: /foo/bar/baz/graphs/NEW-GRAPH.pt # <- this line will trigger update_graph
 
 dataset:  
   cutout:  
