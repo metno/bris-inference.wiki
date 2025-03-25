@@ -30,7 +30,8 @@ additional environments:
 prospector       -> "Run static analysis using prospector, don't fail on errors"
 ruff_checkformat -> "Run ruff format and complain on changes"
 mypy             -> "Check typing with mypy. Only warn, don't fail on errors."
-train            -> "Run a test training on synthetic data. Will download 80 MB from github. Slow! Will take about 5 minutes. Result end up in .tox/train/tmp/training-output"
+trainingdata     -> "Download synthetic data for use in other tests. Will download 80 MB from github. Result end up in .tox/bris_random_data.zarr"
+training         -> "Run a test training on synthetic data. Slow! Will take about 5 minutes. Result end up in .tox/train/tmp/training-output"
 inference        -> "Run a test inference. Requires 'tox -e train' to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated."
 ```
 
@@ -41,15 +42,18 @@ Only some of the tests need a full installation:
 ```
 $ du -hsc .tox/*
 41M	.tox/bandit
-6,7G	.tox/inference
+88M	.tox/bris_random_data.zarr
+6,5G	.tox/inference
+80M	.tox/main.zip
 63M	.tox/mypy
 6,7G	.tox/prospector
 12K	.tox/py310
 12K	.tox/py311
-6,7G	.tox/py312
+6,6G	.tox/py312
 41M	.tox/ruff_check
 41M	.tox/ruff_reformat
-7,0G	.tox/train
+6,8G	.tox/training
+265M	.tox/trainingdata
 ```
 
 ## Run default tests
@@ -108,12 +112,20 @@ Type checking with mypy is still a work in process.
 
 Other code issues with `prospector` is still a work in process.
 
-### Train
+### Trainingdata
 
-Run a test training on synthetic data. Will download 80 MB from github. Slow! Will take about 5 minutes. Result end up in .tox/train/tmp/training-output
+Will download an 80 MB dataset from github.
 
-Requires `wget` `unzip` `git`.
+Requires `wget` `unzip`.
+
+### Training
+
+Depends on trainingdata.
+
+Run a test training on synthetic data. Slow! Will take about 5 minutes. Result end up in .tox/training/tmp/training-output
 
 ### Inference
+
+Depends on trainingdata.
 
 Run a test inference. Requires `tox -e train` to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated.
