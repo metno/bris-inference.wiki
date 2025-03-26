@@ -25,14 +25,15 @@ py312            -> Run pytest, coverage.
 bandit           -> "Check for security issues. Ignoring asserts for now."
 ruff_reformat    -> "Reformat code with ruff format, a Python formatter like black."
 ruff_check       -> "Run ruff check, a Python linter. Auto-fix only isort, see pyproject.toml."
+trainingdata     -> "Download synthetic data for use in other tests. Will download 80 MB from github. Result end up in .tox/bris_random_data.zarr"
+inference_CI     -> "Run inference using checkpoint from tests. Only for CI testing."
 
 additional environments:
 prospector       -> "Run static analysis using prospector, don't fail on errors"
 ruff_checkformat -> "Run ruff format and complain on changes"
 mypy             -> "Check typing with mypy. Only warn, don't fail on errors."
-trainingdata     -> "Download synthetic data for use in other tests. Will download 80 MB from github. Result end up in .tox/bris_random_data.zarr"
-training         -> "Run a test training on synthetic data. Slow! Will take about 5 minutes. Result end up in .tox/train/tmp/training-output"
-inference        -> "Run a test inference. Requires 'tox -e train' to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated."
+training         -> "Run a test training on synthetic data. Slow! Will take about 5 minutes. Result end up in .tox/training/tmp/training-output"
+inference        -> "Run inference on data from training. Requires 'tox -e training' to have run successfully. Result end up in .tox/inference/tmp/. No usable data is generated."
 ```
 
 ## Disk usage
