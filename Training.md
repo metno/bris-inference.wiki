@@ -14,4 +14,4 @@ Running `tox -e train` should do this automatically. See [Tests](https://github.
 
 ## Production training
 
-See [anemoi-training](https://anemoi.readthedocs.io/projects/training/) and [anemoi-datasets](https://anemoi.readthedocs.io/projects/datasets/) docs.
+Bris is trained on HPC's using [metno/run-anemoi](https://github.com/metno/run-anemoi). See also [anemoi-training](https://anemoi.readthedocs.io/projects/training/) and [anemoi-datasets](https://anemoi.readthedocs.io/projects/datasets/) docs.
