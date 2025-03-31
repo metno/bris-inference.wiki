@@ -4,12 +4,12 @@ How to train a model for use with Bris-inference using [anemoi-training](https:/
 
 ## CPU training of a small test model
 
-Running `tox -e train` should do this automatically. See [Tests](https://github.com/metno/bris-inference/wiki/Tests#train)
+Running `tox -e training` should do this automatically. See [Tests](https://github.com/metno/bris-inference/wiki/Tests#train)
 
 - Fetch sample dataset from https://github.com/metno/bris-test-data/
-- Create a config pointing to dataset based on [train_cpu_test.yaml](https://github.com/metno/bris-inference/blob/main/config/train_cpu_test.yaml).
+- Create a config pointing to dataset based on [tox_test_train.yaml](https://github.com/metno/bris-inference/blob/main/config/tox_test_train.yaml).
 - Install [anemoi-training](https://pypi.org/project/anemoi-training/)
-- Run `ANEMOI_BASE_SEED=1234 anemoi-training train --config-name train_cpu_test`.
+- Run `ANEMOI_BASE_SEED=1234 anemoi-training train --config-name tox_test_train`.
 - Your output will be a graph `small_graph_20p0.pt` and a checkpoint `inference-last.ckpt` for use in bris-inference.
 
 ## Production training
