@@ -8,4 +8,4 @@ Before using a checkpoint, make sure you have correct library versions: `bris-in
 
 ## Public checkpoints
 
-- [bris_cloudy-skies at huggingface](https://huggingface.co/met-no/bris_cloudy-skies)
+- [bris - cloudy-skies at huggingface](https://huggingface.co/met-no/bris_cloudy-skies)
