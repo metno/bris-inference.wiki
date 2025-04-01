@@ -5,3 +5,7 @@ Anemoi writes metadata to [pytorch checkpoint files](https://anemoi.readthedocs.
 ## Inspect
 
 Before using a checkpoint, make sure you have correct library versions: `bris-inspect -c path/to/checkpoint`
+
+## Public checkpoints
+
+- [bris_cloudy-skies at huggingface](https://huggingface.co/met-no/bris_cloudy-skies)
