@@ -151,6 +151,17 @@ routing:
 
 Example for masking away land in output.
 
+## Hardware
+
+```
+hardware:
+  num_gpus_per_node: 1
+  num_gpus_per_model: 1
+  num_nodes: 1
+```
+
+Setting these below 1 will fail. If you don't have any GPUs, it will fallback to CPU. We run this via singularity, and simply don't pass GPUs through if we don't want to use them (drop the `--nv` argument).
+
 ## Undocumented
 
 ```
@@ -167,8 +178,4 @@ dataloader:
   num_workers: 1
   pin_memory: True
 
-hardware:
-  num_gpus_per_node: 1
-  num_gpus_per_model: 1
-  num_nodes: 1
 ```
