@@ -2,6 +2,7 @@
 * [[Configuration file]]
 * [[Checkpoints]]
 * [[Training]]
+* [[Running inference]]
 * [[Changing the grid]]
 * [[Outputs]]
   * [[NetCDF]]
