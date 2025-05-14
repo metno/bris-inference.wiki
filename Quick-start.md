@@ -4,7 +4,7 @@ Before you can [train](Training) a model you will need
 
 - a dataset
 
-Before you can run bris-inference you will need
+Before you can [run bris-inference](Running-inference) you will need
 
 - a dataset
 - a checkpoint
