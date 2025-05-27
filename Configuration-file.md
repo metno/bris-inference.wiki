@@ -162,20 +162,35 @@ hardware:
 
 Setting these below 1 will fail. If you don't have any GPUs, it will fallback to CPU. We run this via singularity, and simply don't pass GPUs through if we don't want to use them (drop the `--nv` argument).
 
-## Undocumented
+If you don't have enough memory on one GPU you can try model-sharding over two nodes:
 
 ```
-# If the user wants to release GPU cache and memory
-# This option releases unused cached/memory used by torch
-release_cache: True
+num_gpus_per_node: 4
+num_gpus_per_model: 8
+num_nodes: 2
+```
 
-# Determine how much the encoder and decoder is chunked
-inference_num_chunks: 32
+Might require `inference_num_chunks = 1` ?
 
+## release_cache: True
+
+Will save some memory used by torch, but does nothing when using `MultiEncDecPredictor`.
+
+## Dataloader
+
+These are set by default, but can be overridden:
+
+```
 dataloader:
   batch_size: 1
   prefetch_factor: 2
   num_workers: 1
   pin_memory: True
+```
 
+## Undocumented
+
+```
+# Determine how much the encoder and decoder is chunked
+inference_num_chunks: 32
 ```
