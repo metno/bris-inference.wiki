@@ -24,6 +24,6 @@ outputs:
       ...
       proj4_str: "+proj=lcc +lat_0=63.3 +lon_0=15 +lat_1=63.3 +lat_2=63.3 +x_0=0 +y_0=0 +R=6371000 +units=m +no_defs +type=crs"
 ```
-A list of pre-defined projections can alternatively be used by setting `domain_name: name`. Currently the supported domains are meps, arome_arctic, nordkyst_v3, nordic_analysis.
+A list of pre-defined projections can alternatively be used by setting `domain_name: name`. The current supported domains are meps, arome_arctic, nordkyst_v3, nordic_analysis.
 
 See more examples in [[Configuration-file]]
