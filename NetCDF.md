@@ -16,4 +16,13 @@ If `variables` are provided, a subset of the full variable list will be produced
 
 If the domain that is being written is one on a rectangular domain (i.e. the anemoi dataset has a field shape), then a gridded NetCDF file (with x and y dimensions) will automatically be produced. Otherwise (e.g. an octahedral grid), a field with a single location dimension will be produced.
 
+*Projection*
+For rectangular domains a chosen projection can be specified through a proj4 string, using the `proj4_str` key:
+```yaml
+outputs:
+  - netcdf:
+      ...
+      proj4_str: "+proj=lcc +lat_0=63.3 +lon_0=15 +lat_1=63.3 +lat_2=63.3 +x_0=0 +y_0=0 +R=6371000 +units=m +no_defs +type=crs"
+```
+A list of pre-defined projections also exists for the following domains: meps, arome_arctic, nordkyst_v3, nordic_analysis. These can be used by setting `domain_name: name`
 See more examples in [[Configuration-file]]
