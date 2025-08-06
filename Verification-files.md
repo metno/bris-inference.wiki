@@ -60,3 +60,23 @@ In the above example we sub-sample the verif dataset using the anemoi-datasets f
 ## Maximum interpolation distance
 
 This output will interpolate the forecast fields to each observation point. In some cases, these observation points can be way outside the forecast field (for example if global observations are used to verify regional forecasts). This is not ideal for verifying the forecasts. This can be alleviated by setting `max_distance` to a distance in meters, which will throw out observation points that are too far away from the nearest forecast grid point.
+
+## Consensus method
+In this context, consensus method means the field used as forecast. For ensemble verification, this can be set to `control` (member 0) or `mean` (ensemble mean). For single member forecasts, this is always `control`. The default is `control`. Note that the consensus method can be overwritten in verif by setting, for instance by switching to ensemble mean: `-fcst=ens_mean`
+
+## Fair quantiles, thresholds and CRPS
+Bris inference adjusts quantiles and threshold probabilities for sampling error by default. To turn this off, set `fair_quantile=false` and `fair_threshold=false`. Also, Continuous Ranked Probability Score (CRPS) is fair by default, but can be turned off by setting `fair_crps=false`:
+
+```yaml 
+outputs:
+  - verif:
+      filename: output_filename.nc
+      variable: 2t
+      obs_sources:
+        - verif:
+            filename: observation_file.nc
+      consensus_method: control
+      fair_quantile: false
+      fair_threshold: false
+      fair_crps: false
+```
