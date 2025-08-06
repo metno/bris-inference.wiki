@@ -181,7 +181,7 @@ hardware:
   ...
   num_members: 1
 ```
-Other than using an ensemble trained checkpoint, the configuration setup is identical to the deterministic case. In the ensemble case `num_gpus_per_model` refers to model sharding for a single member. Ensemble members run in parallel if the number of gpus allow for this, and in sequence otherwise. However the total number of samples (starting states * ensemble members) should be divisible by the number of ensemble members ran in parallel (num_gpus_per_node * num_nodes / num_gpus_per_model).
+Other than using an ensemble trained checkpoint, the configuration setup is identical to the deterministic case. In the ensemble case `num_gpus_per_model` refers to model sharding for a single member. Ensemble members run in parallel if the number of gpus allow for this, and in sequence otherwise. However, the total number of samples (starting states * ensemble members) should be divisible by the number of ensemble members ran in parallel (num_gpus_per_node * num_nodes / num_gpus_per_model).
 
 ## release_cache: True
 
