@@ -1,6 +1,6 @@
 ## Overview
 
-This documentation follows `main`.
+This documentation follows `main`. Full config examples for select cases can be found in https://github.com/metno/bris-inference/tree/main/config .
 
 Config file parsing is done using Facebooks [hydra](https://pypi.org/project/hydra-core/) library. Validation is done on start-up using a [json schema](https://github.com/metno/bris-inference/blob/main/bris/schema/schema.json).
 
