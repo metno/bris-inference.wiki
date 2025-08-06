@@ -158,6 +158,7 @@ hardware:
   num_gpus_per_node: 1
   num_gpus_per_model: 1
   num_nodes: 1
+  num_members: 1
 ```
 
 Setting these below 1 will fail. If you don't have any GPUs, it will fallback to CPU. We run this via singularity, and simply don't pass GPUs through if we don't want to use them (drop the `--nv` argument).
@@ -168,9 +169,19 @@ If you don't have enough memory on one GPU you can try model-sharding over two n
 num_gpus_per_node: 4
 num_gpus_per_model: 8
 num_nodes: 2
+num_members: 1
 ```
 
 Might require `inference_num_chunks = 1` ?
+
+## Ensemble models
+The number of ensemble members can be configured under hardware.
+```
+hardware: 
+  ...
+  num_members: 1
+```
+Other than using an ensemble trained checkpoint, the configuration setup is identical to the deterministic case. In the ensemble case `num_gpus_per_model` refers to model sharding for a single member. Ensemble members run in parallel if the number of gpus allow for this, and in sequence otherwise. However the total number of samples (starting states * ensemble members) should be divisible by the number of ensemble members ran in parallel (num_gpus_per_node * num_nodes / num_gpus_per_model).
 
 ## release_cache: True
 
