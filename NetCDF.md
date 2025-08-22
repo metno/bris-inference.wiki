@@ -28,3 +28,14 @@ outputs:
 A list of pre-defined projections can alternatively be used by setting `domain_name: name`. The current supported domains are meps, arome_arctic, nordkyst_v3, nordic_analysis.
 
 See more examples in [[Configuration-file]]
+
+**Interpolation**
+
+Predictions can be interpolated to a regular lat-lon grid using the `interp_res` key:
+```yaml
+outputs:
+  - netcdf:
+      ...
+      interp_res: 0.25
+```
+The output grid resolution is given in units degrees (in the example above $0.25^{\circ} \simeq 25$km.
