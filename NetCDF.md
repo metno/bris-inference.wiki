@@ -4,7 +4,7 @@ The output fields from the model can be written to NetCDF with the following con
 outputs:
   - netcdf:
       filename_pattern: %Y%m%dT%hZ.nc
-      variables: [2t, 700_t]
+      variables: [2t, t_500]
       extra_variables: [ws]
 ```
 
