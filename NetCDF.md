@@ -38,4 +38,4 @@ outputs:
       ...
       interp_res: 0.25
 ```
-The output grid resolution is given in units degrees (in the example above $ 0.25^{\circ} \simeq 25 $ km.
+The output grid resolution is given in degrees, so the above example uses 0.25 degrees which gives roughly 25km grid spacing at equator. 
