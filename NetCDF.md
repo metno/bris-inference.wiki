@@ -38,4 +38,4 @@ outputs:
       ...
       interp_res: 0.25
 ```
-The output grid resolution is given in units degrees (in the example above $$ 0.25^{\circ} \simeq 25 $$ km.
+The output grid resolution is given in units degrees (in the example above \( 0.25^{\circ} \simeq 25 \) km.
