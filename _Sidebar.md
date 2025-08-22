@@ -7,6 +7,7 @@
 * [[Outputs]]
   * [[NetCDF]]
   * [[Verification files]]
+  * [[Grib]]
 * [[AIFS-mono support]]
 * Development
   * [[Editor setup]]
