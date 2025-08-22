@@ -1,5 +1,5 @@
 The output fields from the model can be written to grib with the following config:
-```
+```yaml
 outputs:
   - grib:
       filename_pattern: /path/to/folder/%Y%m&dT%hZ.grib
@@ -16,7 +16,7 @@ If the domain that is being written is one on a rectangular domain (i.e. the ane
 For rectangular domains a chosen projection can be specified through a proj4 string, using the `proj4_str` key:
 ```yaml
 outputs:
-  - netcdf:
+  - grib:
       ...
       proj4_str: "+proj=lcc +lat_0=63.3 +lon_0=15 +lat_1=63.3 +lat_2=63.3 +x_0=0 +y_0=0 +R=6371000 +units=m +no_defs +type=crs"
 ```
