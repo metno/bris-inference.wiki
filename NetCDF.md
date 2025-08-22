@@ -1,4 +1,4 @@
-The output fields form the model can be written to NetCDF with the following config:
+The output fields from the model can be written to NetCDF with the following config:
 
 ```yaml
 outputs:
