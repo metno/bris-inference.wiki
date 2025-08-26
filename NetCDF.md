@@ -16,7 +16,7 @@ If `variables` are provided, a subset of the full variable list will be produced
 
 If the domain that is being written is one on a rectangular domain (i.e. the anemoi dataset has a field shape), then a gridded NetCDF file (with x and y dimensions) will automatically be produced. Otherwise (e.g. an octahedral grid), a field with a single location dimension will be produced.
 
-**Projection**
+## Projection
 
 For rectangular domains a chosen projection can be specified through a proj4 string, using the `proj4_str` key:
 ```yaml
@@ -29,7 +29,7 @@ A list of pre-defined projections can alternatively be used by setting `domain_n
 
 See more examples in [[Configuration-file]]
 
-**Interpolation**
+## Interpolation 
 
 Predictions can be interpolated to a regular lat-lon grid using the `interp_res` key:
 ```yaml
