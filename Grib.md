@@ -11,7 +11,7 @@ If `variables` are provided, a subset of the full variable list will be produces
 
 If the domain that is being written is one on a rectangular domain (i.e. the anemoi dataset has a field shape), then a gridded Grib file (with x and y dimensions) will automatically be produced. Otherwise (e.g. an octahedral grid), a field with a single location dimension will be produced.
 
-**Projection**
+## Projection
 
 For rectangular domains a chosen projection can be specified through a proj4 string, using the `proj4_str` key:
 ```yaml
