@@ -40,6 +40,6 @@ outputs:
 ```
 The output grid resolution is given in degrees, so the above example uses 0.25 degrees which gives roughly 25km grid spacing at equator. 
 
-**Compression**
+## Compression
 
 By default, compression is not used when writing NetCDF output files. To enable deflate level 4, add "compression: True"
