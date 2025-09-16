@@ -3,4 +3,4 @@ Bris inference can calculate spatial metrics on the fly and store these in NetCD
 ## Power-spectrum
 We use different methods to calculate the isotropic power-spectrum for global and regular LAM output grids. 
 
-# Global power-spectrum
+### Global power-spectrum
