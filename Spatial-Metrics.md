@@ -21,6 +21,6 @@ outputs:
        variable: z_500
        n_bins: null #For instance 200 (not required)
 ```
-One NetCDF file is produced for one `variable` and will contain the metric for all forecast times, leadtimes and ensemble members. The power-spectrum is calculated using the Discrete Cosine Transform, and given as a function of the wavenumber k with units rad/meter. The output resolution of the wave-number can be set through `num_bins` (number of k-values). If not provided `num_bins` will be set based on the output grid size. 
+One NetCDF file is produced for one `variable` and will contain the metric for all forecast times, leadtimes and ensemble members. The power-spectrum is calculated using the Discrete Cosine Transform, and given as a function of the wavenumber k with units rad/meter. The output resolution of the wave-number can be set through `n_bins` (number of k-values). If not provided `n_bins` will be set based on the output grid size. 
        
 
