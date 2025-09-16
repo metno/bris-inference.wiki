@@ -8,6 +8,7 @@
   * [[NetCDF]]
   * [[Verification files]]
   * [[Grib]]
+  * [[Spatial Metrics]]
 * [[AIFS-mono support]]
 * Development
   * [[Editor setup]]
