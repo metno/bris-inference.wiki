@@ -11,7 +11,7 @@ outputs:
        filename: output_filename.nc
        variable: z_500
        delta_degrees: ?? 
-``
+```
 
        
 
