@@ -11,7 +11,7 @@ outputs:
        variable: z_500
        delta_degrees: null #For instance 0.1 (not required)
 ```
-One NetCDF file is produced for one `variable` and will contain the metric for all forecast times, leadtimes and ensemble members. The power-spectrum is calculated using spherical harmonics, and given as a function of the wave-number l. 
+One NetCDF file is produced for one `variable` and it will contain the power-spectrum for all forecast times, lead-times and ensemble members. The power-spectrum is calculated using spherical harmonics, and given as a function of the wave-number l. 
 
 `delta_degrees` can be used to specify the spatial resolution of the regular interpolated lat-lon grid (in degrees) used in the calculation. If not provided, `delta_degrees` will be set based on the output grid resolution. 
 
@@ -25,9 +25,9 @@ outputs:
        proj4_str: null #Required if domain_name is not given
        n_bins: null #For instance 200 (not required)
 ```
-One NetCDF file is produced for one `variable` and will contain the metric for all forecast times, leadtimes and ensemble members. The power-spectrum is calculated using the Discrete Cosine Transform, and given as a function of the wavenumber k with units rad/meter. 
+One NetCDF file is produced for one `variable` and it will contain the power-spectrum for all forecast times, lead-times and ensemble members. The power-spectrum is calculated using the Discrete Cosine Transform, and given as a function of the wave-number k with units rad/meter. 
 
-Projected coordinates are needed to calculate the correct wave-numbers, so the projection of the output grid must be provided either through `domain_name` or `proj4_str`. See the list of pre-defined domain name projections in [[NetCDF]].
+Projected coordinates are needed to calculate the correct wave-numbers, so the projection of the output grid must be provided either through `domain_name` or `proj4_str`. See the list of predefined domain name projections in [[NetCDF]].
 
 The output resolution of the wave-number can be set through `n_bins` (number of k-values). If not provided `n_bins` will be set based on the output grid size. 
        
