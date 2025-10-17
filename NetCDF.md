@@ -6,6 +6,7 @@ outputs:
       filename_pattern: %Y%m%dT%hZ.nc
       variables: [2t, t_500]
       extra_variables: [ws]
+      accumulated_variables: [tp]
 ```
 
 A filename will be constructed by expanding time tokens in `filename_pattern`, and one will be produced for each forecast initialization time.
@@ -13,6 +14,8 @@ A filename will be constructed by expanding time tokens in `filename_pattern`, a
 If `variables` are provided, a subset of the full variable list will be produced. If this is not provided, all variables will be produced.
 
 `extra_variables` is a list of variables to derive. Currently "ws" is the only variable supported, which computes wind speed from 10u and 10v. If this is not provided, no variables are derived.
+
+`accumulated_variables` is a list of variables to accumulate across lead times. Accumulated variable names will default to *anemoi_name* + *_acc*
 
 If the domain that is being written is one on a rectangular domain (i.e. the anemoi dataset has a field shape), then a gridded NetCDF file (with x and y dimensions) will automatically be produced. Otherwise (e.g. an octahedral grid), a field with a single location dimension will be produced.
 
