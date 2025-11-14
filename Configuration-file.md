@@ -39,11 +39,11 @@ checkpoints:
     ... see above ...
   interpolator
     checkpoint_path: /path/to/interpolator.ckpt
-    leadtimes: 6
+    leadtimes: 5
     static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe
     switch_graph: #Optional, full path to graph .pt file
 ```
-The options for the interpolator are the same as for the forecaster, except leadtimes now specifies how many leadtimes in the forecasting model you wish to interpolate between. E.g: with a 6 hour forecasting model and a 1 hour interpolation model, using 12 forecaster leadtimes and 6 interpolator leadtimes will give hourly resolution out to hour 36 and 6 hour resolution to hour 66.
+The options for the interpolator are the same as for the forecaster, except leadtimes now specifies how many leadtime pairs in the forecasting model you wish to interpolate between. E.g: with a 6 hour forecasting model and a 1 hour interpolation model, using 12 forecaster leadtimes and 5 interpolator leadtimes will give hourly resolution out to hour 36 and 6 hour resolution to hour 66. Max `interpolator.leadtimes` is `forecaster.leadtimes - 1
 
 ## Frequency
 
