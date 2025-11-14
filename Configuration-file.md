@@ -112,9 +112,10 @@ model:
   _target_: bris.model.BrisPredictor
   _convert_: all
 ```
-There are currently two supported models:
+There are currently three supported models:
 - `bris.model.BrisPredictor` is used for single encoder/decoder models. 
 - `bris.model.MultiEncDecPredictor` is used for multi-encoder/decoder models.
+- `bris.model.Interpolator` is used for combined forecaster / interpolator. 
 
 ## Routing
 
