@@ -135,7 +135,7 @@ routing:
           variables: [2t, 2d]
 ```
 
-Where to route output. Domain_index refers to [input dataset](https://github.com/metno/bris-inference/wiki/Configuration-file#dataset). In this example `domain_index: 0` refers to the LAM, while `domain_index: 1` refers to the global dataset.
+Where to route output. Domain_index refers to [input dataset](https://github.com/metno/bris-inference/wiki/Configuration-file#dataset). In this example `domain_index: 0` refers to the LAM, while `domain_index: 1` refers to the global dataset. All gridpoints can be written to a single file by omitting `domain_index`.
 
 ## Masking
 
