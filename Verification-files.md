@@ -59,7 +59,7 @@ outputs:
 ```
 In the above example we sub-sample the verif dataset using the anemoi-datasets functions `thinning` and `trim_edge`. Bris inference will interpolate the prediction to the points in `verif_dataset` (or compare directly if the coordinates are in the prediction output). 
 
-`every_loc` can be used for additional thinning of the dataset, and will pick out every `every_loc`th point of the flattened latlon of the anemoi dataset (is always applied last, after thinning etc). This is mainly useful for unstructured grids for which anemoi datasets currently does not have a method to thin.
+`every_loc` can be used for additional thinning of the dataset, and will pick out every `every_loc`th point of the flattened latlon array of the anemoi dataset (always applied last, after thinning etc). This is mainly useful for unstructured grids for which anemoi datasets currently does not have a method to thin.
 
 ## Maximum interpolation distance
 
