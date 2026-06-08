@@ -52,24 +52,32 @@ frequency: 6h
 ```
 Frequency by which the inference dataset is sampled when sending data to the model. Useful for instance when using a 1h frequency dataset to run inference on a 6h time step model.
 
-## Dataset
-Anemoi-datasets recipe to open the inference dataset. The dataset must contain pronostic variables needed by the model. It does not need to provide diagnostic variables nor static forcings (such as insolation) as these can be computed on the fly. The order of variables in the dataset does also not need to match the expected order of the model, as bris-inference will automatically order the variables. Examples below:
+## Datasets
+Dictionary of Anemoi-datasets recipes to open the inference datasets. The datasets must contain pronostic variables needed by the model, and their names should match the names used during training. It does not need to provide diagnostic variables nor static forcings (such as insolation) as these can be computed on the fly. The order of variables in the dataset does also not need to match the expected order of the model, as bris-inference will automatically order the variables. Examples below:
+```
+datasets:
+  dataset_1: ANEMOI_DATASET_CONFIG
+  dataset_2: ANEMOI_DATASET_CONFIG
+``
 
 ### Global input grid
 
 ```
-dataset: /path/to/hres_2024120306.zarr
+datasets:
+  data: # Name defined when training the model
+    dataset: /path/to/hres_2024120306.zarr
 ```
 
 ### Stretched input grid
 
 ```
-dataset:
-  cutout:
-    - dataset: /path/to/meps_2024120306.zarr
-    - dataset: /path/to/hres_2024120306.zarr
-  min_distance_km: 0
-  adjust: all
+datasets:
+  data: # Name defined when training the model
+    cutout:
+      - dataset: /path/to/meps_2024120306.zarr
+      - dataset: /path/to/hres_2024120306.zarr
+    min_distance_km: 0
+    adjust: all
 ```
 
 - When using cutout the LAM dataset should always be first and the global dataset second.
@@ -79,17 +87,17 @@ dataset:
 
 ### Multi-encoder / decoder
 ```
-dataset:
-  zip:
-  - cutout:
+datasets:
+  dataset_sg: # Name defined when training the model
+    cutout:
     - dataset: /path/to/meps_2024120306.zarr
     - dataset: /path/to/hres_2024120306.zarr
     min_distance_km: 0
     adjust: all
-  - dataset: /path/to/obs_2024120306.zarr
-  adjust: ["start", "end"]    
+  dataset_obs: # Name defined when training the model
+    dataset: /path/to/obs_2024120306.zarr
 ```
-`zip` is used to combine two datasets along the time dimension. The example above combines a cutout dataset with a regular dataset. 
+The example above combines a cutout dataset with a regular dataset. 
 
 ## Datamodule
 The dataset class used by datamodule is specified in the format required by hydras instantiate functionality. Example:
@@ -103,7 +111,6 @@ dataloader:
 
 `_target_` refers directly to the class that should be instantiated. There are currently two supported dataset classes:
 - `bris.data.dataset.NativeGridDataset` is used for single encoder/decoder models. 
-- `bris.data.dataset.ZipDataset` is used for multi-encoder/decoder models.
 
 ## Model
 The model wrapper class used is specified in the format required by hydras instantiate functionality. Example:
