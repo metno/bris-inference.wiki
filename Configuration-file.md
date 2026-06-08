@@ -109,8 +109,7 @@ dataloader:
     _convert_: all
 ```
 
-`_target_` refers directly to the class that should be instantiated. There are currently two supported dataset classes:
-- `bris.data.dataset.NativeGridDataset` is used for single encoder/decoder models. 
+`_target_` refers directly to the class that should be instantiated. 
 
 ## Model
 The model wrapper class used is specified in the format required by hydras instantiate functionality. Example:
@@ -128,13 +127,13 @@ There are currently three supported models:
 
 ```
 routing:
-  - decoder_index: 0
+  - decoder_name: data # Name defined when training the model
     domain_index: 0
     outputs:
       - netcdf:
           filename_pattern: meps_pred_%Y%m%dT%HZ.nc
           variables: [2t, 2d]
-  - decoder_index: 0
+  - decoder_name: data # Name defined when training the model
     domain_index: 1
     outputs:
       - netcdf:
@@ -143,6 +142,8 @@ routing:
 ```
 
 Where to route output. Domain_index refers to [input dataset](https://github.com/metno/bris-inference/wiki/Configuration-file#dataset). In this example `domain_index: 0` refers to the LAM, while `domain_index: 1` refers to the global dataset. All gridpoints can be written to a single file by omitting `domain_index`.
+
+`decoder_name` refers  to the particular decoder from which to output. The names are defined when training the model. The decoder names should match the names of the input data in `datasets`.
 
 ## Masking
 
