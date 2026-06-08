@@ -58,7 +58,7 @@ Dictionary of Anemoi-datasets recipes to open the inference datasets. The datase
 datasets:
   dataset_1: ANEMOI_DATASET_CONFIG
   dataset_2: ANEMOI_DATASET_CONFIG
-``
+```
 
 ### Global input grid
 
