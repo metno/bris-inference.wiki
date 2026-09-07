@@ -110,8 +110,7 @@ dataloader:
     _target_: bris.data.dataset.NativeGridDataset
     _convert_: all
 ```
-
-`_target_` refers directly to the class that should be instantiated. 
+`NativeGridDataset` has an option to sub-sample initialization dates using the kwarg `init_stride`. For instance `init_stride: 3` will initialize a forecast with every third starting state in the dataset. Default is all starting states, stride 1. 
 
 ## Model
 The model wrapper class used is specified in the format required by hydras instantiate functionality. Example:
