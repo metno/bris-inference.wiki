@@ -45,6 +45,27 @@ checkpoints:
 ```
 The options for the interpolator are the same as for the forecaster, except leadtimes now specifies how many leadtime pairs in the forecasting model you wish to interpolate between. E.g: with a 6 hour forecasting model and a 1 hour interpolation model, using 12 forecaster leadtimes and 5 interpolator leadtimes will give hourly resolution out to hour 36 and 6 hour resolution to hour 66. Max `interpolator.leadtimes` is `forecaster.leadtimes - 1
 
+`static_forcings_dataset` is optional for the interpolator: by default its static forcings (e.g. `z`, `lsm`) are read from the inference dataset at the start of each forecast. Set it when the inference dataset does not hold them.
+
+**Interpolator only (from a dataset)**
+
+The interpolator can also be run on its own, between boundary states read from the inference dataset instead of forecaster states, for instance to evaluate it from an analysis. Leave out the `forecaster` checkpoint and use `bris.model.InterpolatorOnly` as [model](#model):
+```
+checkpoints:
+  interpolator:
+    checkpoint_path: /path/to/interpolator.ckpt
+    leadtimes: 5
+    boundary_timestep_seconds: 21600  #Optional, time between the boundary states; default from the checkpoint
+    static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe; default: the inference dataset
+    switch_graph: #Optional, full path to graph .pt file
+```
+Options:
+- `leadtimes`: Required, the number of boundary intervals interpolated in each forecast. With 6 hour boundary states and a 1 hour interpolator, `leadtimes: 5` gives hourly output out to hour 30.
+- `boundary_timestep_seconds`: Optional, the time between the boundary states read from the dataset. Default: the checkpoint's `task.input_timestep` (task-based checkpoints) or its last explicit input time times the training data time step (checkpoints with `explicit_times`). The interpolator's input times must span exactly this step.
+
+Each forecast reads `leadtimes + 1` boundary states from the dataset, starting at the initialisation time, so the dataset must extend `leadtimes` boundary steps beyond `end_date`. `frequency` is the time between boundary states (or a divisor of it), as for a forecaster time step. Lead time 0 is the first boundary state (variables the dataset does not hold, e.g. diagnostic ones, are NaN there); each interval then adds the interpolator's output and, unless the interpolator re-forecasts the right boundary, the dataset state at that boundary. The output lead times are the same as a combined forecaster + interpolator run with `leadtimes + 1` forecaster steps, so the outputs are configured identically.
+
+
 ## Frequency
 
 ```
