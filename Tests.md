@@ -27,6 +27,9 @@ ruff_reformat    -> "Reformat code with ruff format, a Python formatter like bla
 ruff_check       -> "Run ruff check, a Python linter. Auto-fix only isort, see pyproject.toml."
 trainingdata     -> "Download synthetic data for use in other tests. Will download 80 MB from github. Result end up in .tox/bris_random_data.zarr"
 inference_CI     -> "Run inference using checkpoint from tests. Only for CI testing."
+inference_interp_CI      -> "Run Inference with Interpolator. Only for CI testing."
+inference_interp_only_CI -> "Run Inference with the interpolator alone, between boundary states from the dataset. Only for CI testing."
+
 
 additional environments:
 prospector       -> "Run static analysis using prospector, don't fail on errors"
