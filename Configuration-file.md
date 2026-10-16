@@ -141,9 +141,19 @@ model:
   _convert_: all
 ```
 There are currently three supported models:
-- `bris.model.BrisPredictor` is used for single encoder/decoder models. 
-- `bris.model.MultiEncDecPredictor` is used for multi-encoder/decoder models.
+- `bris.model.BrisPredictor` is used for a forecaster model (supports single and multiple dataset models). 
 - `bris.model.Interpolator` is used for combined forecaster / interpolator. 
+- `bris.model.InterpolatorOnly` is used for an interpolator run between boundary states read from the dataset, without a forecaster (see [Checkpoints](#checkpoints)).
+
+The interpolator models take one option:
+```
+model:
+  _target_: bris.model.Interpolator
+  _convert_: all
+  reforecast_last: false  #Optional
+```
+- `reforecast_last`: Whether the interpolator provides the right boundary of each interval it fills in. Default: it does when the checkpoint outputs the right boundary (its last input and output times coincide), otherwise the forecaster's output (or, for `InterpolatorOnly`, the dataset state) is written there. `false` writes the forecaster/dataset value at every boundary even when the interpolator re-forecasts it; `true` requires an interpolator that outputs the right boundary. An interpolator's output at the left boundary of an interval is never written, since that state is already provided.
+
 
 ## Routing
 
