@@ -21,7 +21,6 @@ checkpoints:
   forecaster:
     checkpoint_path: /path/to/forecaster.ckpt
     leadtimes: 12
-    static_forcings_dataset: #Optional, anemoi-datasets open_dataset recipe
     switch_graph: #Optional, full path to graph .pt file
 ```
 Options:
