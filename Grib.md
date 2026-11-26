@@ -2,7 +2,7 @@ The output fields from the model can be written to grib with the following confi
 ```yaml
 outputs:
   - grib:
-      filename_pattern: /path/to/folder/%Y%m&dT%hZ.grib
+      filename_pattern: /path/to/folder/%Y%m&dT%HZ.grib
       variables: [2t, z_500]
 ```
 A filename with be constructed expanding the tokens in `filename_pattern`, and one file will be produced for each forecast initialization time.
@@ -23,5 +23,15 @@ outputs:
 A list of pre-defined projections can alternatively be used by setting `domain_name: name`. The current supported domains are meps, arome_arctic, nordkyst_v3, nordic_analysis.
 
 See more examples in [[Configuration-file]]
+
+## Limitations
+
+- Each variable needs a Grib parameter definition (see [bris/conventions/grib.py](https://github.com/metno/bris-inference/blob/main/bris/conventions/grib.py)). Variables without one are refused when bris starts.
+- Lambert and regular lat-lon grids can be described. Other projections are refused when bris starts.
+- `interp_res` is not supported.
+
+## Intermediate store
+
+The predictions are first written to a Zarr store in `workdir` (see [[Zarr]]), which is converted to Grib when the forecast is complete and then removed. To keep the store, add "remove_intermediate: False". A store that a run left behind can be converted with `bris-convert` (see [[Converting Zarr stores]]).
 
       
