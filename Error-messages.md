@@ -21,6 +21,20 @@ See https://github.com/metno/bris-inference/issues/99
 
 See https://github.com/metno/bris-inference/issues/85
 
+### Output path exists and was not written by bris
+`FileExistsError: ... exists and was not written by bris (it has no .bris.json), so it is not replaced`
+
+The path of a [[Zarr]] store is taken by something else, e.g. a directory with other data. bris only replaces stores that it wrote itself. Remove it, or check that `filename_pattern` holds a file name and not only a directory.
+
+### Store cannot be converted
+`ValueError: ... is not a forecast as bris stores it, and cannot be converted: ...`
+
+`bris-convert` was given a store that is not as bris writes it (see [[Zarr]] and [[Converting Zarr stores]]); the message lists what is wrong with it.
+
+`ValueError: ... has format version ..., and this bris reads stores up to version ...`
+
+The store was written by a later version of bris. Convert it with that version.
+
 ### Torch Out Of Memory error
 Slurm might be assigning a GPU that is already in use. Check `nvidia-smi`: if the top GPU (gpu 0) does not have almost all of its memory available, someone else is currently using it. PyTorch automatically uses GPU 0 as a default, which gives an Out of Memory error if it's in use. 
 
