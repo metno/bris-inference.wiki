@@ -3,7 +3,7 @@ The output fields from the model can be written to NetCDF with the following con
 ```yaml
 outputs:
   - netcdf:
-      filename_pattern: %Y%m%dT%hZ.nc
+      filename_pattern: %Y%m%dT%HZ.nc
       variables: [2t, t_500]
       extra_variables: [ws]
       accumulated_variables: [tp]
@@ -46,3 +46,8 @@ The output grid resolution is given in degrees, so the above example uses 0.25 d
 ## Compression
 
 By default, compression is not used when writing NetCDF output files. To enable deflate level 4, add "compression: True"
+
+
+## Intermediate store
+
+The predictions are first written to a Zarr store in `workdir` (see [[Zarr]]), which is converted to NetCDF when the forecast is complete and then removed. To keep the store, add "remove_intermediate: False". A store that a run left behind can be converted with `bris-convert` (see [[Converting Zarr stores]]).
