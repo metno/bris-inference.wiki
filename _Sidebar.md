@@ -10,6 +10,7 @@
   * [[Zarr]]
   * [[Grib]]
   * [[Spatial Metrics]]
+* [[Converting Zarr stores]]
 * [[AIFS-mono support]]
 * Development
   * [[Editor setup]]
