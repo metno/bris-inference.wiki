@@ -175,6 +175,14 @@ Where to route output. Domain_index refers to [input dataset](https://github.com
 
 `decoder_name` refers  to the particular decoder from which to output. The names are defined when training the model. The decoder names should match the names of the input data in `datasets`.
 
+## Workdir
+
+```
+workdir: /path/to/workdir
+```
+
+Where intermediate files are written while the predictions run, e.g. the Zarr stores that [[NetCDF]] and [[Grib]] files are converted from. Each run uses a directory of its own here, named after the job, and removes it when it is done.
+
 ## Masking
 
 ```
