@@ -2,7 +2,7 @@ Data from the model is send to output writers, defined by a [routing configurati
 
 ```yaml
 routing
-  - decoder_name: 0
+  - decoder_name: data
     domain_index: 0
     outputs:
       - <output type1>:
