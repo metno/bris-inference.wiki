@@ -7,6 +7,7 @@
 * [[Outputs]]
   * [[NetCDF]]
   * [[Verification files]]
+  * [[Zarr]]
   * [[Grib]]
   * [[Spatial Metrics]]
 * [[AIFS-mono support]]
