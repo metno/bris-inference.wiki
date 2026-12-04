@@ -221,6 +221,12 @@ num_members: 1
 
 Might require `inference_num_chunks = 1` ?
 
+## Leadtimes per write
+Configure the number of leadtimes to generate within a single forecast before sending data to cpu (default is at the end of a full forecast). This option enables running long forecasts without running out of gpu memory.
+```
+leadtimes_per_write: 4  
+```
+
 ## Ensemble models
 The number of ensemble members can be configured under hardware.
 ```
